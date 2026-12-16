@@ -13,6 +13,11 @@
         <a class="navbar-brand fw-bold" href="index.php?action=students">QLSV MVC</a>
         <div class="d-flex align-items-center text-white">
             <?php if (isset($_SESSION['user'])): ?>
+                <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                    <a href="index.php?action=majors" class="btn btn-outline-light btn-sm me-2">Quản lý ngành</a>
+                    <a href="index.php?action=classes" class="btn btn-outline-light btn-sm me-2">Quản lý lớp</a>
+                <?php endif; ?>
+                <a href="index.php?action=students" class="btn btn-outline-light btn-sm me-3">Sinh viên</a>
                 <span class="me-3">Xin chào, <strong><?= htmlspecialchars($_SESSION['user']['username']) ?></strong> (<?= htmlspecialchars($_SESSION['user']['role']) ?>)</span>
                 <a href="index.php?action=logout" class="btn btn-danger btn-sm">Đăng xuất</a>
             <?php endif; ?>

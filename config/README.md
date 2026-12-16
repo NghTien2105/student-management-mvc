@@ -225,3 +225,32 @@ Dự án Quản lý sinh viên "student-management-mvc" chỉ là một dự án
 **Tuyên bố bản quyền và quyền sử dụng:**   
 - *Mã nguồn do tác giả  ThS. Phạm Thị Trúc Mai biên soạn dùng cho giáo trình Phát triển ứng dụng web mã nguồn mở, bản quyền thuộc về tác giả/nhóm tác giả của cuốn giáo trình này.*  
 - *Sinh viên có quyền Fork Repo về sử dụng và chỉnh sửa thêm. Mọi thay đổi do quá trình chỉnh sửa bổ sung mã nguồn sau này của sinh viên không thuộc trách nhiệm của tác giả gốc.*
+---
+
+## 11. Chức năng bổ sung: Quản lý lớp học
+
+Chức năng quản lý lớp học được bổ sung theo mô hình MVC thuần:
+
+- **Model:** `app/models/ClassModel.php` thực hiện truy vấn danh sách, tìm lớp, thêm, cập nhật, đếm sinh viên và xóa lớp.
+- **Controller:** `app/controllers/ClassController.php` kiểm tra đăng nhập/quyền quản trị, nhận dữ liệu biểu mẫu và gọi Model.
+- **View:** `app/views/classes/` gồm `index.php`, `create.php`, `edit.php` để hiển thị danh sách và biểu mẫu.
+- **Router:** `routes/Router.php` khai báo các action `classes`, `class-create`, `class-edit`, `class-delete`.
+
+### Cách sử dụng
+
+1. Đăng nhập bằng tài khoản `admin`.
+2. Chọn nút **Quản lý lớp** trên thanh điều hướng.
+3. Chọn **Thêm lớp học** để tạo lớp mới; mã lớp tối đa 15 ký tự và phải chọn một ngành đã có.
+4. Dùng nút **Sửa** để cập nhật tên lớp hoặc ngành đào tạo.
+5. Dùng nút **Xóa** để xóa lớp chưa có sinh viên.
+
+**Lưu ý:** Hệ thống không cho xóa lớp khi còn sinh viên để tránh xóa nhầm dữ liệu sinh viên liên quan. Hãy chuyển sinh viên sang lớp khác trước khi xóa.
+
+### Các URL tương ứng
+
+- `index.php?action=classes`: danh sách lớp.
+- `index.php?action=class-create`: thêm lớp.
+- `index.php?action=class-edit&id=MA_LOP`: sửa lớp.
+- `index.php?action=class-delete&id=MA_LOP`: xóa lớp (gửi bằng POST).
+
+Chỉ tài khoản có vai trò `admin` mới được thêm, sửa và xóa lớp.
